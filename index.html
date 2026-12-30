@@ -1,94 +1,94 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>AstraVia: India’s space economy, for consultation</title>
+<meta name="claude:search" content="Five panels on India's space economy, opened one at a time from a sidebar: strategic goals, growth to 2033, a progress wheel, AstraVia's products, and a research and development section with comment boxes. A reader picks a tab, studies the panel, and writes comments under four initiatives. Deep navy with yellow figures and a crimson comment section. Also: dashboard, briefing, consultation page.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f5fa);--box:light-dark(#fff,#0d3342);--line:light-dark(#4f7888,#6f9aaa);--soft:light-dark(#34586a,#a9cbd8);--side:light-dark(#06222e,#031720);--hot:light-dark(#c4004f,#ff6fa5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;margin:0;text-wrap:balance}
-.goals{background:#070c2b;color:#dbe6ff}
-.goals div{width:min(100%,max(900px,calc((100vh - 80px)*1.366)));margin:auto}
-.goals .zoom{display:block;width:100%;height:auto;min-height:0;padding:0;border-radius:0;background:none;cursor:zoom-in}
-.goals .zoom:focus-visible{outline-color:#ffd84d;outline-offset:-4px}
-.goals img,dialog img{display:block;width:100%;height:auto}
-.goals .zoom+.zoom{margin-top:clamp(12px,2vw,28px)}
-.bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;padding:12px clamp(16px,4vw,56px);background:#b8004a;color:#fff}
-.bar h1{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:0}
-#sign{flex:none;position:relative;width:48px;height:48px;padding:0;border-radius:50%;background:#fff}
-#sign:hover{background:#ffd9e7}#sign:focus-visible{outline-color:#fff;outline-offset:3px}
-#sign::before,#sign::after{content:"";position:absolute;left:14px;top:22px;width:20px;height:4px;border-radius:2px;background:#b8004a}
-#sign::after{transform:rotate(90deg)}#sign[aria-expanded=true]::after{display:none}
-.page[hidden]{display:none}
-#list{margin-top:20px;border-bottom:1px solid var(--line)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-columns:248px minmax(0,1fr);background:#070c2b;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}
+button{font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+#tabs{display:flex;flex-direction:column;gap:6px;padding:20px 14px;background:#111a55;color:#fff;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 18px}
+.brand img{width:56px;height:56px;flex:none}.brand b{display:block;font-size:21px;line-height:1.1;font-weight:800}.brand span{display:block;font-size:14px;line-height:1.3;color:#c9d6fb;margin-top:3px}
+#tabs a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;line-height:1.25}
+#tabs a:hover{background:#22307f}#tabs a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+#tabs a[aria-current]{background:#ffd84d;color:#0b1238}#tabs a[href="#rd"][aria-current]{background:#b8004a;color:#fff}
+#tabs svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.short{display:none}
+#stage{height:100%;overflow:hidden}
+.view{height:100%}
+.pic,.zoom{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.pic{display:grid;place-items:center;background:#070c2b;padding:10px}
+.zoom{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.zoom img{width:100%;height:100%;object-fit:contain}
+.zoom:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}
+#road{display:block;width:100%;height:100%;border:0;background:#0f1216}
+#v-rd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto minmax(0,1fr);background:var(--bg)}
+#v-rd h1{grid-column:1/-1;padding:14px clamp(16px,3vw,40px);background:#b8004a;color:#fff;font:500 clamp(22px,2.4vw,32px)/1.1 "Space Grotesk",Inter,sans-serif}
+aside,main{padding:20px clamp(16px,3vw,40px);overflow-y:auto}
+aside{background:var(--side);color:#e6f5fa;font-size:15.500px}
+aside details{border-top:1px solid #5d8293;margin-top:14px}aside details+details{margin-top:0}aside details:last-of-type{border-bottom:1px solid #5d8293}
+aside summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;cursor:pointer;list-style:none;font:500 18px "Space Grotesk",Inter,sans-serif}
+summary::-webkit-details-marker{display:none}aside summary::after{content:"+";font-size:24px}aside details[open] summary::after{content:"\2212"}
+aside details p{padding-bottom:14px}aside .src{color:#a9cbd8;font-size:13.500px;margin-top:14px}
+summary:focus-visible,textarea:focus-visible,main input:focus-visible,main button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main h2{font:500 22px/1.15 "Space Grotesk",Inter,sans-serif}main>p{margin-top:6px;color:var(--soft);font-size:15px}
+#list{margin-top:12px;border-bottom:1px solid var(--line)}
 #list details{border-top:1px solid var(--line)}
-#list summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;padding:16px 0;cursor:pointer;list-style:none}
-#list summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#list summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:8px 0;cursor:pointer;list-style:none}
+h3{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;font:500 17px/1.3 "Space Grotesk",Inter,sans-serif}h3 b{font-weight:500;color:var(--hot)}
 .pill{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;font-size:14px;font-weight:600;white-space:nowrap}
-.pill.has{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-summary:hover .pill{border-color:var(--hot)}
-.body{padding-bottom:20px}.body label{margin-top:0}
-@media(max-width:480px){#list summary{grid-template-columns:minmax(0,1fr)}.pill{justify-self:start}}
-.live{background:#070c2b;color:#dbe6ff;padding:clamp(12px,2vw,28px) clamp(0px,2vw,28px)}
-#road{display:block;width:100%;max-width:1400px;height:1500px;margin:auto;border:0;background:#0f1216}
+.pill.has{background:var(--ink);color:var(--bg);border-color:var(--ink)}summary:hover .pill{border-color:var(--hot)}
+.body{padding-bottom:14px}.own{margin:0 0 10px;padding:8px 12px;border-radius:6px;background:var(--box);border:1px solid var(--line);font-size:15px}.own b{display:block;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+textarea,#who{display:block;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:inherit;font:16px/1.45 Inter,system-ui,sans-serif}
+textarea{min-height:104px;resize:vertical}#who{min-height:44px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px;font-size:14px}.over{color:var(--hot);font-weight:600}.state{flex:1 1 150px;color:var(--soft)}
+#send{margin-top:16px}#send h2{font-size:19px}#send p{margin:4px 0 0;color:var(--soft);font-size:14.500px}#send #sent{font-weight:600;color:var(--ink);margin-top:8px}#out{margin-top:10px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;margin-top:10px}.act .row{margin:0}
+main button{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--bg)}main button:disabled{opacity:.45}
+#send .pre{color:var(--hot);font-weight:600}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#070c2b;overflow:auto}
-dialog img{min-width:1100px;max-width:1800px;margin:auto}
-dialog button{position:fixed;top:12px;right:12px;background:#fff;color:#06222e;box-shadow:0 2px 10px #0008}
-.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - 80px)}
-aside{background:var(--side);color:#e6f5fa;padding:clamp(28px,4vw,56px) clamp(16px,4vw,56px)}
-main{padding:clamp(28px,4vw,56px) clamp(16px,4vw,56px);max-width:860px}
-h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin-bottom:20px}
-aside p{margin:0 0 18px;max-width:62ch}aside h2{font-size:19px;margin:26px 0 4px}
-aside .src{color:#a9cbd8;font-size:14px;margin-top:32px}
-main h2{font-size:26px;line-height:1.15}main>p{margin:8px 0 0;color:var(--soft)}
-h3{font-size:20px;line-height:1.3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
-h3 b{font-weight:500;color:var(--hot)}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
-textarea{display:block;width:100%;min-height:150px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:inherit;font:inherit}
-textarea:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px;font-size:14px}
-.count{font-variant-numeric:tabular-nums}.over{color:var(--hot);font-weight:600}
-.state{flex:1 1 150px;color:var(--soft)}
-button{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-#note:empty{display:none}#note{color:var(--hot);font-weight:600}
-@media(max-width:760px){.page{grid-template-columns:minmax(0,1fr)}}
-#send{margin-top:36px}#send p{margin:8px 0 0;color:var(--soft)}#send #sent{font-weight:600;color:var(--ink)}#out{margin-top:12px}
-#who{display:block;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:inherit;font:inherit}
-.own{margin:0 0 14px;padding:12px 14px;border-radius:6px;background:var(--box);border:1px solid var(--line)}.own b{display:block;font-size:14px}
-[hidden]{display:none!important}
+dialog img{display:block;width:100%;height:auto;min-width:1100px;max-width:1800px;margin:auto}
+dialog button{position:fixed;top:12px;right:12px;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#fff;color:#06222e;box-shadow:0 2px 10px #0008}
+@media(max-width:1000px) and (min-width:761px){body{grid-template-columns:200px minmax(0,1fr)}#tabs{padding:16px 10px}.brand img{width:44px;height:44px}#tabs a{font-size:15px;padding:8px 10px}}
+@media(max-width:760px){
+body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#tabs{flex-flow:row wrap;gap:6px;padding:8px 10px}.brand{display:none}
+#tabs a{flex:1 1 auto;justify-content:center;min-height:44px;padding:4px 10px;font-size:14px;background:#1a2568}#tabs svg,.long{display:none}.short{display:inline}
+#v-rd{display:block;overflow-y:auto}aside,main{overflow:visible}
+.act{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#list summary{grid-template-columns:minmax(0,1fr)}.pill{justify-self:start}}
 </style></head><body>
-<section class="goals" aria-label="Strategic goals and growth to 2033" style="padding:0"><div><button class="zoom" type="button" aria-label="Enlarge the strategic goals panel" title="Click to enlarge"><img src="strategic-goals.png" width="3200" height="2342" alt="Strategic goals for the Indian space ecosystem: $44 bn market potential by 2033. Space for Space $1.3 bn: Space Situational Awareness 0.3, Space Exploration 1. Access to space $10.6 bn: Ground Segment 2.5, Satellite 4.6, Launch Segment 3.5. Space for Earth $32.1 bn: Earth Observation 8, Navigation 9.3, SATCOM 14.8. Export $11 bn, included in the $44 bn. Adapted from Fig 3 of the Decadal Vision, page 11."></button>
-<button class="zoom" type="button" aria-label="Enlarge the growth panel" title="Click to enlarge"><img src="growth-2033.png" width="3840" height="2160" alt="India’s space economy must now grow about 25% a year. Total: $8.4 bn in 2022, about $9 bn in 2026, $44 bn in 2033, so $35 bn still to add. By segment, 2022 to 2033, US$ bn: Communication 4.19 to 14.8; Navigation 2.28 to 9.3; Earth observation 0.52 to 8.0; Satellite manufacturing 0.42 to 4.6; Launch 0.72 to 3.5; Ground network 0.14 to 2.5; In-orbit economy and exploration 0.13 to 1.0; Space situational awareness 0.001 to 0.3. Growth so far is about 2% a year; the original plan was 16%. Sources: Decadal Vision, Fig. 4; PIB, 15 Nov 2026."></button></div></section>
-<section class="live" aria-label="Road to $44 billion"><iframe id="road" src="wheel.html" title="Road to $44 billion" scrolling="no"></iframe></section>
-<section class="goals" aria-label="AstraVia products" style="padding:0"><div><button class="zoom" type="button" aria-label="Enlarge the AstraVia products panel" title="Click to enlarge"><img src="products.png" width="3840" height="2160" alt="AstraVia, giving wings to India’s space economy. AstraVian Space Economy Ecosystem Platform, under construction: a verified, members-only hub with six services (stakeholder directory, AI matchmaking, opportunity exchange, knowledge hub, collaboration workspace, data and analytics market) for nine stakeholder groups (space startups; industry and MSME suppliers; academia and research; government and regulators; investors; launch and test providers; space-data users; international partners; spaceflight, sponsors, media). AstraVia BioVault: microgravity research put to use on Earth. AstraVia GIS Data Vault: satellite surveys, maps and alerts. Space Club: a national community of students, academia, industry and policy makers; aim, a school-to-college path to 100 student startups."></button></div></section>
-<div id="rd"><div class="bar"><h1>3.2.5 Research &amp; Development</h1><button id="sign" type="button" aria-expanded="false" aria-controls="sec" aria-label="Show section 3.2.5" title="Show section"></button></div>
-<div class="page" id="sec" hidden>
-<aside>
-<p>Research and Development forms the backbone of any industry, especially the space industry that pioneers innovation. This underlines the importance of building strong R&amp;D pipeline, within both public and private ecosystem to pilot innovative use cases.</p>
-<h2>a. Upstream</h2>
-<p>For upstream, private players should consider focusing on making India as a hub for small and medium lift launch vehicles. Further, the transition from Build-to-Print to Build-to-Requirement amongst the Indian domestic players is critical. Private players should also consider focusing on developing manufacturing technologies for satellites to make India a global hub for small satellite manufacturing and bolster collaborative R&amp;D with ISRO in the design and development of satellite payloads. Private sector should also undertake R&amp;D in the area of space exploration, space mining, in-orbit servicing and manufacturing in-space.</p>
-<h2>b. Midstream</h2>
-<p>For midstream, partnership agreements between ISRO and industry for co-development of technologies would be critical (e.g., Inter-linking of satellite networks, Quantum Communication, etc.). Further, private players would be encouraged to set up their own ground stations and will be given access to the ground stations setup by ISRO, subjected to availability.</p>
-<h2>c. Downstream</h2>
-<p>For downstream, ensuring the availability of sample data from different hyperspectral band for R&amp;D and of industry-ready Application Programming Interface (API) based satellite data would be critical for the private sector. In addition, initiating programs to ensure the collaboration of ISRO with Indian private players and international partners would aid in development of joint capabilities.</p>
-<p class="src">Quoted from the Decadal Vision and Strategy for Indian Space Economy (IN-SPACe and ISRO, 2023), pages 30 and 31. The headings Upstream, Midstream and Downstream are added. The comments on this page are not part of that document.</p>
-</aside>
-<main>
-<h2>Initiatives and comments</h2>
-<p>Click Comment to open a box and write up to 100 words. When you have finished, add your name at the end and press Send.</p>
-<p id="note" role="status"></p>
+<nav id="tabs" aria-label="Panels">
+<div class="brand"><img src="logo.png" width="240" height="240" alt=""><div><b>AstraVia</b><span>India’s space economy, for consultation</span></div></div>
+<a href="#goals"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="long">Strategic goals</span><span class="short">Goals</span></a>
+<a href="#growth"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 21h18M6 17v-4M11 17V9M16 17V4"/></svg><span class="long">Growth to 2033</span><span class="short">Growth</span></a>
+<a href="#wheel"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500"/><path d="M12 3v5.500M12 15.500V21M3 12h5.500M15.500 12H21"/></svg><span class="long">Road to $44 billion</span><span class="short">Road to $44 bn</span></a>
+<a href="#products"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="9" rx="2"/><rect x="3" y="15" width="5" height="6" rx="1"/><rect x="10" y="15" width="5" height="6" rx="1"/><rect x="17" y="15" width="4" height="6" rx="1"/></svg><span class="long">AstraVia products</span><span class="short">Products</span></a>
+<a href="#rd"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4zM8 8.500h8M8 12h5"/></svg><span class="long">3.2.5 Research &amp; Development</span><span class="short">3.2.5 R&amp;D</span></a>
+</nav>
+<div id="stage">
+<section class="view pic" id="v-goals" hidden><button class="zoom" type="button" aria-label="Enlarge the strategic goals panel" title="Click to enlarge"><img loading="lazy" src="strategic-goals.png" width="3200" height="2342" alt="Strategic goals for the Indian space ecosystem: $44 bn market potential by 2033. Space for Space $1.3 bn: Space Situational Awareness 0.3, Space Exploration 1. Access to space $10.6 bn: Ground Segment 2.5, Satellite 4.6, Launch Segment 3.5. Space for Earth $32.1 bn: Earth Observation 8, Navigation 9.3, SATCOM 14.8. Export $11 bn, included in the $44 bn. Adapted from Fig 3 of the Decadal Vision, page 11."></button></section>
+<section class="view pic" id="v-growth" hidden><button class="zoom" type="button" aria-label="Enlarge the growth panel" title="Click to enlarge"><img loading="lazy" src="growth-2033.png" width="3840" height="2160" alt="India’s space economy must now grow about 25% a year. Total: $8.4 bn in 2022, about $9 bn in 2026, $44 bn in 2033, so $35 bn still to add. By segment, 2022 to 2033, US$ bn: Communication 4.19 to 14.8; Navigation 2.28 to 9.3; Earth observation 0.52 to 8.0; Satellite manufacturing 0.42 to 4.6; Launch 0.72 to 3.5; Ground network 0.14 to 2.5; In-orbit economy and exploration 0.13 to 1.0; Space situational awareness 0.001 to 0.3. Growth so far is about 2% a year; the original plan was 16%. Sources: Decadal Vision, Fig. 4; PIB, 15 Nov 2026."></button></section>
+<section class="view" id="v-wheel" hidden><iframe id="road" src="wheel.html" title="Road to $44 billion"></iframe></section>
+<section class="view pic" id="v-products" hidden><button class="zoom" type="button" aria-label="Enlarge the AstraVia products panel" title="Click to enlarge"><img loading="lazy" src="products.png" width="3840" height="2160" alt="AstraVia, giving wings to India’s space economy. AstraVian Space Economy Ecosystem Platform, under construction: a verified, members-only hub with six services (stakeholder directory, AI matchmaking, opportunity exchange, knowledge hub, collaboration workspace, data and analytics market) for nine stakeholder groups (space startups; industry and MSME suppliers; academia and research; government and regulators; investors; launch and test providers; space-data users; international partners; spaceflight, sponsors, media). AstraVia BioVault: microgravity research put to use on Earth. AstraVia GIS Data Vault: satellite surveys, maps and alerts. Space Club: a national community of students, academia, industry and policy makers; aim, a school-to-college path to 100 student startups."></button></section>
+<section class="view" id="v-rd" hidden><h1>3.2.5 Research &amp; Development</h1>
+<aside><p>Research and Development forms the backbone of any industry, especially the space industry that pioneers innovation. This underlines the importance of building strong R&amp;D pipeline, within both public and private ecosystem to pilot innovative use cases.</p><details name="part"><summary>a. Upstream</summary><p>For upstream, private players should consider focusing on making India as a hub for small and medium lift launch vehicles. Further, the transition from Build-to-Print to Build-to-Requirement amongst the Indian domestic players is critical. Private players should also consider focusing on developing manufacturing technologies for satellites to make India a global hub for small satellite manufacturing and bolster collaborative R&amp;D with ISRO in the design and development of satellite payloads. Private sector should also undertake R&amp;D in the area of space exploration, space mining, in-orbit servicing and manufacturing in-space.</p></details><details name="part"><summary>b. Midstream</summary><p>For midstream, partnership agreements between ISRO and industry for co-development of technologies would be critical (e.g., Inter-linking of satellite networks, Quantum Communication, etc.). Further, private players would be encouraged to set up their own ground stations and will be given access to the ground stations setup by ISRO, subjected to availability.</p></details><details name="part"><summary>c. Downstream</summary><p>For downstream, ensuring the availability of sample data from different hyperspectral band for R&amp;D and of industry-ready Application Programming Interface (API) based satellite data would be critical for the private sector. In addition, initiating programs to ensure the collaboration of ISRO with Indian private players and international partners would aid in development of joint capabilities.</p></details><p class="src">Quoted from the Decadal Vision and Strategy for Indian Space Economy (IN-SPACe and ISRO, 2023), pages 30 and 31. The headings Upstream, Midstream and Downstream are added. The comments on this page are not part of that document.</p></aside>
+<main><h2>Initiatives and comments</h2><p>Click Comment to open a box and write up to 100 words. Then add your name below and press Send.</p>
 <div id="list"></div>
 <section id="send"><h2>Send your comments</h2>
 <p>Your name and comments go to a private Google Sheet that only AstraVia can open. They are not shown on this page. Until you press Send, they stay in this browser.</p>
-<label for="who">Your name</label><input id="who" type="text" autocomplete="name" maxlength="100">
-<div class="row"><button id="go" type="button">Send my comments</button><button id="copy" type="button" hidden>Copy my comments</button></div>
-<p id="sent" role="status"></p><textarea id="out" readonly hidden aria-label="Your comments, ready to copy"></textarea></section>
-</main></div></div>
-<dialog id="zoom" aria-label="Panel, enlarged"><button id="shut" type="button">Close</button><img src="strategic-goals.png" width="3200" height="2342" alt="Strategic goals for the Indian space ecosystem, enlarged"></dialog>
+<div class="act"><div><label for="who">Your name</label><input id="who" type="text" autocomplete="name" maxlength="100"></div><div class="row"><button id="go" type="button">Send my comments</button><button id="copy" type="button" hidden>Copy my comments</button></div></div>
+<p id="sent" role="status"></p><textarea id="out" readonly hidden aria-label="Your comments, ready to copy"></textarea></section></main></section>
+</div>
+<dialog id="zoom" aria-label="Panel, enlarged"><button id="shut" type="button">Close</button><img src="strategic-goals.png" width="3200" height="2342" alt=""></dialog>
 <script>{
 const API='https://script.google.com/macros/s/AKfycbw55G2fVTe1tF4pPAX4hPznT8QjBskJFNYXy-pv3BDZRh2L24dQTKKIH_aVmOSNb9zJ/exec',MAX=100,OWN={'3.2.5.1':'a roadmap for various stakeholders: various technology needs to be created, identifying the sources of finance, institutions, etc.'};
 const items=[
@@ -114,7 +114,7 @@ function paint(x,kept=true){
 for(const x of items){
   box(x).value=store.get(x.id);paint(x);
   box(x).addEventListener('input',()=>{paint(x,store.set(x.id,box(x).value));$('sent').textContent='';$('out').hidden=$('copy').hidden=true});
-  $('d'+x.id).addEventListener('toggle',()=>{paint(x);if($('d'+x.id).open)box(x).focus()});
+  $('d'+x.id).addEventListener('toggle',()=>{paint(x);if($('d'+x.id).open){for(const y of items)if(y!==x)$('d'+y.id).open=false;box(x).focus({preventScroll:true})}});
 }
 $('who').value=store.get('who');$('who').addEventListener('input',()=>store.set('who',$('who').value));
 const val=x=>box(x).value.trim();
@@ -146,9 +146,13 @@ $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(t);$('sent').textContent='Copied. Now paste it into an email or message to the person who gave you this link.'}
   catch{$('out').hidden=false;$('out').value=t;$('out').select();$('sent').textContent='Please copy the text below and send it to the person who gave you this link.'}});
 for(const b of document.querySelectorAll('.zoom'))b.addEventListener('click',()=>{const i=b.querySelector('img'),z=$('zoom').querySelector('img');z.src=i.src;z.setAttribute('width',i.getAttribute('width'));z.setAttribute('height',i.getAttribute('height'));z.alt=i.alt;$('zoom').showModal();$('zoom').scrollTo(0,0)});$('shut').addEventListener('click',()=>$('zoom').close());
-$('sign').addEventListener('click',()=>{const o=$('sec').hidden,b=$('sign');$('sec').hidden=!o;b.setAttribute('aria-expanded',o);b.title=o?'Hide section':'Show section';b.setAttribute('aria-label',b.title+' 3.2.5');if(o)$('rd').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-// The wheel is a page of its own; keep its frame as tall as its content.
-const f=$('road');function fit(){const d=f.contentDocument;if(!d?.body||!d.querySelector('#hub'))return;const r=()=>{f.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};r();new ResizeObserver(r).observe(d.body)}
-f.addEventListener('load',fit);if(f.contentDocument?.readyState==='complete')fit();
+
+// Sidebar: the address decides which panel shows, so Back works and a tab can be linked to.
+const tabs=[...document.querySelectorAll('#tabs a')];
+function show(){
+  const want=tabs.find(a=>a.hash===location.hash)||tabs[0];
+  for(const a of tabs){const on=a===want;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('v-'+a.hash.slice(1)).hidden=!on}
+}
+addEventListener('hashchange',show);show();
 }</script>
 </body></html>

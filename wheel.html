@@ -84,12 +84,25 @@ header .wrap{grid-template-columns:minmax(0,1fr)}
 @media(max-width:480px){.bar{grid-template-columns:84px minmax(0,1fr) 78px;gap:8px}.init{grid-template-columns:minmax(0,1fr);padding-left:0}#tiles div{flex:1 1 40%;padding:8px 10px}#tiles b{font-size:18px}}
 [hidden]{display:none!important}
 .init{grid-template-columns:minmax(0,1fr)}
+header .wrap{padding-block:9px}h1{font-size:clamp(24px,2.6vw,34px)}header p{margin-top:2px;font-size:15px}#tiles div{padding:5px 12px}#tiles b{font-size:19px}
+.views{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-block:10px}
+.views button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;font-weight:600;font-size:15px}
+.views button:hover{border-color:var(--hot)}.views button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1b1204}
+#stage{padding-block:4px 10px;gap:10px clamp(14px,2vw,32px);grid-template-columns:minmax(0,1fr) minmax(0,min(480px,calc(100vh - 272px))) minmax(0,1fr)}
+.side{gap:10px}.prog{padding:9px 14px}.key{padding-bottom:8px}
+#detail{border-top:0;background:none}#detail .wrap{padding-block:0 10px;gap:20px 40px}
+#pick{display:block;max-width:340px;margin-bottom:14px}h2{font-size:25px}.goal{font-size:16px;margin:6px 0 2px}#figs{margin-top:12px}.verdict{margin-bottom:0}
+summary{min-height:44px;padding:4px 0}.capk{margin-bottom:6px}h3{margin-bottom:4px}.init{padding-block:6px}
+footer.wrap{padding-block:16px 40px;font-size:16px;color:var(--ink)}
+@media(max-width:860px) and (min-width:701px){#stage{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr)}}
+@media(max-width:700px){#stage{grid-template-columns:repeat(2,minmax(0,1fr))}.views{gap:6px}.views button{padding:0 12px;font-size:14px}header p{display:none}#tiles b{font-size:16px}}
 </style></head><body>
 <header><div class="wrap"><div><h1>Road to $44 billion</h1><p>India’s space economy, monitored across the eight growth areas and ten capabilities of the Decadal Vision.</p></div><div id="tiles"></div></div></header>
+<nav class="wrap views" aria-label="Views"><button type="button" data-v="wheel" aria-pressed="true">Progress wheel</button><button type="button" data-v="detail" aria-pressed="false">Figures and initiatives</button><button type="button" data-v="notes" aria-pressed="false">Sources and notes</button></nav>
 <main>
-<div class="wrap"><div id="stage"><div id="demo" role="status"><b></b><span>Demo progress: assumed values, not real data</span></div><div class="side" id="left"></div><div id="wheel"></div><div class="side" id="right"></div></div>
-<p class="key">Yellow arcs on the wheel show how much of the 2033 figure the latest known value has reached. Choose an area, or the centre for the total.</p></div>
-<section id="detail" aria-live="off"><div class="wrap"><div><h2 id="name"></h2><p class="goal" id="goal"></p><p class="src" id="gsrc"></p>
+<div class="wrap" id="wheelview"><div id="stage"><div id="demo" role="status"><b></b><span>Demo progress: assumed values, not real data</span></div><div class="side" id="left"></div><div id="wheel"></div><div class="side" id="right"></div></div>
+<p class="key">Yellow arcs show how much of the 2033 figure is reached so far. Click an area, or the centre for the total.</p></div>
+<section id="detail" aria-live="off" hidden><div class="wrap"><div><label id="pick">Show<select id="area"></select></label><h2 id="name"></h2><p class="goal" id="goal"></p><p class="src" id="gsrc"></p>
 <div id="figs"><h3>Size in US$ billion</h3><div id="bars"></div><p class="verdict" id="verdict"></p>
 <button class="btn" id="add" hidden type="button" aria-expanded="false" aria-controls="form">Add a figure</button>
 <form id="form" hidden><label>Value, US$ billion<input id="fv" type="number" inputmode="decimal" min="0" step="any" required></label>
@@ -99,7 +112,7 @@ header .wrap{grid-template-columns:minmax(0,1fr)}
 <p class="msg" id="msg" role="status"></p></div></div>
 <div><h3 id="capt"></h3><p class="capk">Open a capability to see its initiatives.</p><p class="msg" id="msg2" role="status"></p><div id="caps"></div></div></div></section>
 </main>
-<footer class="wrap"><p>The progress bars beside the wheel are a demonstration. Their parameters are drawn from the Decadal Vision’s text, but every percentage is assumed.</p><p>Sources: Decadal Vision and Strategy for Indian Space Economy (IN-SPACe and ISRO, 2023), Fig. 3 and Fig. 4, pages 11 and 12, and section 3.2, pages 21 to 39; PIB release, 15 November 2026, for the 2026 total. The 2033 figures are market potential, which the document says is different from market size.</p>
+<footer class="wrap" id="notes" hidden><p>The progress bars beside the wheel are a demonstration. Their parameters are drawn from the Decadal Vision’s text, but every percentage is assumed.</p><p>Sources: Decadal Vision and Strategy for Indian Space Economy (IN-SPACe and ISRO, 2023), Fig. 3 and Fig. 4, pages 11 and 12, and section 3.2, pages 21 to 39; PIB release, 15 November 2026, for the 2026 total. The 2033 figures are market potential, which the document says is different from market size.</p>
 <p>The dashed plan line is calculated here: steady yearly growth from the 2022 figure to the 2033 figure. The document gives no yearly milestones. It says its initiatives are being implemented but reports no progress, so every initiative starts as not reviewed.</p></footer>
 <script>{
 const I={eo:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',nav:'M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',com:'M4 10a11 11 0 0 1 16 0M7 13.5a7 7 0 0 1 10 0M10 17a3 3 0 0 1 4 0M12 20.5v.1',gnd:'M5 4a10 10 0 0 0 14 13zM12 11l5-6M17 5h.1M9 16l-3 6h9l-3-5',sat:'M9 9l6 6M8 12l4-4 4 4-4 4zM3 7l4-4 3 3-4 4zM14 18l4-4 3 3-4 4z',lau:'M12 2c4 4 4 9 3 14H9C8 11 8 6 12 2zM9 12l-4 4v3l4-2M15 12l4 4v3l-4-2M12 19v3M12 8v.1',ssa:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l7-7M12 12h.1',orb:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM7.5 14.5C3 17 1.500 19 2.300 20c1.200 1.300 7-2 12-7s8-10 7-11c-1-.8-3.500.6-6.300 3'};
@@ -150,11 +163,14 @@ const plan=(a,y)=>a.base[2022]*(a.v33/a.base[2022])**((y-2022)/11);
 const need=(a,l)=>l.y>=2033||l.v<=0?null:(a.v33/l.v)**(1/(2033-l.y))-1;
 const pol=(r,d)=>[250+r*Math.sin(d*Math.PI/180),250-r*Math.cos(d*Math.PI/180)].map(n=>n.toFixed(1)).join(' ');
 const arc=(r,a,b)=>`M${pol(r,a)}A${r} ${r} 0 0 1 ${pol(r,b)}`;
+// one view at a time, so nothing needs a long scroll
+for(const b of document.querySelectorAll('[data-v]'))b.addEventListener('click',()=>{for(const c of document.querySelectorAll('[data-v]'))c.setAttribute('aria-pressed',c===b);$('wheelview').hidden=b.dataset.v!=='wheel';$('detail').hidden=b.dataset.v!=='detail';$('notes').hidden=b.dataset.v!=='notes';scrollTo(0,0)});
+$('area').innerHTML=[TOTAL,...AREAS].map(a=>`<option value="${a.id}">${a.name}</option>`).join('');$('area').value=sel;$('area').addEventListener('change',()=>choose($('area').value));
 // static skeleton
 $('wheel').innerHTML=`<svg viewBox="0 0 500 500" role="group" aria-label="Eight growth areas">${Array.from({length:120},(_,i)=>`<path d="M${pol(240,i*3)}L${pol(i%5?244:249,i*3)}" stroke="#657082" stroke-width="1.500"/>`).join('')}${AREAS.map((a,i)=>{const s=i*45,m=s+22.5,[x,y]=pol(163,m).split(' ').map(Number);return `<g class="seg" data-a="${a.id}" role="button" tabindex="0" aria-label="${a.name}"><path class="face" d="${arc(214,s,s+45)}L${pol(112,s+45)}A112 112 0 0 0 ${pol(112,s)}Z"/><path class="track" d="${arc(227,s+2,s+43)}"/><path class="fill" id="arc-${a.id}"/><g class="ic" transform="translate(${x-15} ${y-27}) scale(1.250)"><path d="${I[a.id]}"/></g><text x="${x}" y="${y+23}">${a.short}</text></g>`}).join('')}</svg><button id="hub" type="button"></button>`;
 for(const e of document.querySelectorAll('[data-a]')){e.addEventListener('click',()=>choose(e.dataset.a));e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();choose(e.dataset.a)}})}
 $('hub').addEventListener('click',()=>choose('total'));
-function choose(id){if(id===sel)return;sel=id;closeForm();$('msg').textContent='';bars();paint();caps()}
+function choose(id){if(id===sel)return;sel=id;$('area').value=id;closeForm();$('msg').textContent='';bars();paint();caps()}
 function bars(){
   const avg=a=>Math.round(DEMO[a.id].reduce((t,x)=>t+x[1],0)/DEMO[a.id].length),one=([n,v])=>`<div class="prog"><p>${n}</p><div><strong>${v}%</strong><small>demo</small></div><div class="meter"><i style="width:${v}%"></i></div></div>`;
   const all=sel==='total'?AREAS.map(a=>[a.name,avg(a)]):DEMO[sel],h=all.length/2;
@@ -188,7 +204,7 @@ function caps(){
   const list=CAPS.filter(c=>sel==='total'||c.links[sel]||c.general);
   $('capt').textContent=sel==='total'?'All ten capabilities':`${list.length} of the ten capabilities support this area`;
   $('caps').innerHTML=list.map(c=>`<details data-c="${c.n}"${openCaps.has(c.n)?' open':''}><summary><span><b>${c.name}</b><small>${sel==='total'?'Section '+c.n:c.links[sel]?esc(c.links[sel]):'General support, our reading'}</small></span><span id="h${c.n}">${capHead(c)}</span></summary>${c.items.map(i=>`<div class="init"><span><em>${i.n}</em>${esc(i.t)}</span></div>`).join('')}</details>`).join('');
-  for(const d of $('caps').children)d.addEventListener('toggle',()=>openCaps[d.open?'add':'delete'](d.dataset.c));
+  for(const d of $('caps').children)d.addEventListener('toggle',()=>{openCaps[d.open?'add':'delete'](d.dataset.c);if(d.open)for(const o of $('caps').children)if(o!==d)o.open=false});
 }
 $('caps').addEventListener('change',async e=>{
   const id=e.target.dataset.i;if(!id||!db)return;const v=+e.target.value,old=status[id]||0;
