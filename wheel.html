@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Road to $44 billion</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0f1216;--panel:#181c22;--raise:#222831;--line:#39414d;--ink:#f3f5f8;--soft:#adb6c3;--hot:#ffab3d;--num:#ffd84d;--blue:#4b93f0;--bad:#ff8a80;--ok:#5fd08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--num);outline-offset:2px}
+.wrap{max-width:1272px;margin:auto;padding:0 16px}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding-block:20px}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800}
+header p{color:var(--soft);margin-top:6px;max-width:54ch}
+#tiles{display:flex;flex-wrap:wrap;gap:8px}
+#tiles div{flex:1 0 auto;padding:8px 14px;border:1px solid var(--hot);border-radius:8px;background:var(--bg)}
+#tiles span{display:block;font-size:13px;color:var(--soft)}
+#tiles b{font-size:22px;line-height:1.25;font-weight:800;color:var(--num);white-space:nowrap}
+#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px) minmax(0,1fr);gap:16px clamp(14px,2vw,32px);align-items:center;padding-block:20px 28px}
+#demo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+#demo b{font-size:18px}#demo span{padding:3px 12px;border:1px dashed var(--hot);border-radius:20px;font-size:14px;color:var(--hot)}
+.side{display:grid;gap:14px}
+.prog{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.prog p{font-size:15px;line-height:1.3;font-weight:600}
+.prog div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 0 6px}
+.prog strong{font-size:24px;line-height:1.15;font-weight:800}.prog small{font-size:13px;color:var(--soft)}
+.prog .meter{height:10px;margin:0}.prog .meter i{background:var(--hot);animation:grow .7s ease-out}
+@keyframes grow{from{width:0}}@media(prefers-reduced-motion:reduce){.prog .meter i{animation:none}}
+#wheel{position:relative}
+#wheel svg{display:block;width:100%;height:auto}
+.seg{cursor:pointer;outline:none}.seg:focus-visible .face{stroke:var(--num)}.seg .face{fill:#20262e;stroke:var(--bg);stroke-width:5}
+.seg:hover .face{fill:#2d3540}.seg.on .face{fill:var(--hot)}
+.seg text{fill:var(--ink);font:600 16px Inter,sans-serif;text-anchor:middle}
+.seg .ic{fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg.on text{fill:#1b1204}.seg.on .ic{stroke:#1b1204}
+.track,.fill{fill:none;stroke-width:9}.track{stroke:#2f3742}.fill{stroke:var(--num)}
+#hub{position:absolute;inset:29%;border:1px solid var(--line);border-radius:50%;background:var(--panel);display:grid;place-content:center;text-align:center;padding:0;line-height:1.2}
+#hub:hover{background:var(--raise)}#hub[aria-pressed=true]{border:3px solid var(--hot)}
+#hub b{font-size:clamp(25px,3vw,36px);font-weight:800;color:var(--num)}#hub span{font-size:14px;color:var(--soft)}
+.meter{height:8px;border-radius:4px;background:#2f3742;overflow:hidden}.meter i{display:block;height:100%;min-width:2px;background:var(--blue);border-radius:0 4px 4px 0}
+.key{font-size:14px;color:var(--soft);padding-bottom:28px;text-align:center}
+#detail{background:var(--panel);border-top:1px solid var(--line)}
+#detail .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;padding-block:36px}
+h2{font-size:28px;line-height:1.15;font-weight:800}
+h3{font-size:18px;line-height:1.3;margin-bottom:10px}
+.goal{font-size:18px;margin:10px 0 4px}.src{font-size:14px;color:var(--soft)}
+#figs{margin-top:24px}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.bar i{display:block;height:16px;min-width:2px;border-radius:0 4px 4px 0;background:var(--blue)}
+.bar.plan i{background:none;border:2px dashed #8b96a6;border-left:0}.bar.target i{background:var(--num)}
+.bar b{white-space:nowrap}.bar .none{color:var(--soft)}.bar small{display:block;font-size:13px;color:var(--soft)}
+.verdict{margin:12px 0 14px}.verdict b{color:var(--num)}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--hot);border-radius:8px;background:none;font-weight:600}
+.btn:hover{background:#3a2a12}.btn.main{background:var(--hot);color:#1b1204}.btn:disabled{opacity:.5;cursor:default}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;padding:16px;border-radius:10px;background:var(--raise)}
+form[hidden]{display:none}form .full{grid-column:1/-1}
+label{font-size:14px;font-weight:600}
+input,select{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;font-size:16px;font-weight:400;border:1px solid #6b7686;border-radius:8px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg:empty{display:none}.msg{color:var(--bad)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:60px;padding:10px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-size:24px;line-height:1;color:var(--hot)}details[open] summary::before{content:"\2212"}
+summary b{display:block;line-height:1.3}summary small{font-size:14px;color:var(--soft)}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #7f8a9a}
+.dots .s1{background:var(--bad);border-color:var(--bad)}.dots .s2{background:var(--hot);border-color:var(--hot)}.dots .s3{background:var(--ok);border-color:var(--ok)}
+.init{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px 16px;align-items:center;padding:10px 0 10px 32px}
+.init span{font-size:15px;font-weight:400}.init em{font-style:normal;color:var(--soft);margin-inline-end:6px}
+.init select{margin:0}
+.capk{font-size:14px;color:var(--soft);margin-bottom:14px}
+footer{font-size:14px;color:var(--soft);}footer.wrap{padding-block:24px 40px}footer p{max-width:100ch}footer p+p{margin-top:8px}
+@media(max-width:1000px){
+header .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:860px){#stage{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:14px}.prog{padding:10px}.prog p{font-size:14px}.prog strong{font-size:20px}}
+@media(max-width:700px){#stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}#wheel{grid-column:1/-1;grid-row:2;width:min(100%,460px);margin:auto}}
+@media(max-width:820px){#detail .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.bar{grid-template-columns:84px minmax(0,1fr) 78px;gap:8px}.init{grid-template-columns:minmax(0,1fr);padding-left:0}#tiles div{flex:1 1 40%;padding:8px 10px}#tiles b{font-size:18px}}
+[hidden]{display:none!important}
+.init{grid-template-columns:minmax(0,1fr)}
+</style></head><body>
+<header><div class="wrap"><div><h1>Road to $44 billion</h1><p>India’s space economy, monitored across the eight growth areas and ten capabilities of the Decadal Vision.</p></div><div id="tiles"></div></div></header>
+<main>
+<div class="wrap"><div id="stage"><div id="demo" role="status"><b></b><span>Demo progress: assumed values, not real data</span></div><div class="side" id="left"></div><div id="wheel"></div><div class="side" id="right"></div></div>
+<p class="key">Yellow arcs on the wheel show how much of the 2033 figure the latest known value has reached. Choose an area, or the centre for the total.</p></div>
+<section id="detail" aria-live="off"><div class="wrap"><div><h2 id="name"></h2><p class="goal" id="goal"></p><p class="src" id="gsrc"></p>
+<div id="figs"><h3>Size in US$ billion</h3><div id="bars"></div><p class="verdict" id="verdict"></p>
+<button class="btn" id="add" hidden type="button" aria-expanded="false" aria-controls="form">Add a figure</button>
+<form id="form" hidden><label>Value, US$ billion<input id="fv" type="number" inputmode="decimal" min="0" step="any" required></label>
+<label>Year<input id="fy" type="number" inputmode="numeric" min="2023" max="2033" step="1" required></label>
+<label class="full">Source<input id="fs" type="text" maxlength="200" required placeholder="Document, page and date"></label>
+<div class="row full"><button class="btn main" id="save" type="submit">Save figure</button><button class="btn" id="del" type="button" hidden>Remove saved figure</button></div></form>
+<p class="msg" id="msg" role="status"></p></div></div>
+<div><h3 id="capt"></h3><p class="capk">Open a capability to see its initiatives.</p><p class="msg" id="msg2" role="status"></p><div id="caps"></div></div></div></section>
+</main>
+<footer class="wrap"><p>The progress bars beside the wheel are a demonstration. Their parameters are drawn from the Decadal Vision’s text, but every percentage is assumed.</p><p>Sources: Decadal Vision and Strategy for Indian Space Economy (IN-SPACe and ISRO, 2023), Fig. 3 and Fig. 4, pages 11 and 12, and section 3.2, pages 21 to 39; PIB release, 15 November 2026, for the 2026 total. The 2033 figures are market potential, which the document says is different from market size.</p>
+<p>The dashed plan line is calculated here: steady yearly growth from the 2022 figure to the 2033 figure. The document gives no yearly milestones. It says its initiatives are being implemented but reports no progress, so every initiative starts as not reviewed.</p></footer>
+<script>{
+const I={eo:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',nav:'M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',com:'M4 10a11 11 0 0 1 16 0M7 13.5a7 7 0 0 1 10 0M10 17a3 3 0 0 1 4 0M12 20.5v.1',gnd:'M5 4a10 10 0 0 0 14 13zM12 11l5-6M17 5h.1M9 16l-3 6h9l-3-5',sat:'M9 9l6 6M8 12l4-4 4 4-4 4zM3 7l4-4 3 3-4 4zM14 18l4-4 3 3-4 4z',lau:'M12 2c4 4 4 9 3 14H9C8 11 8 6 12 2zM9 12l-4 4v3l4-2M15 12l4 4v3l-4-2M12 19v3M12 8v.1',ssa:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l7-7M12 12h.1',orb:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM7.5 14.5C3 17 1.500 19 2.300 20c1.200 1.300 7-2 12-7s8-10 7-11c-1-.8-3.500.6-6.300 3'};
+const AREAS=[
+['eo','Earth observation','EO',.52,8,'Establish a robust, reliable and timely data system for sectoral applications using EO, for $8 bn.'],
+['nav','Navigation','Navigation',2.28,9.3,'Augment the regional positioning, navigation and timing (PNT) services for sectoral applications, for $9.3 bn.'],
+['com','Communication','SATCOM',4.19,14.8,'Enhance communication services by focusing on SATCOM, for $14.8 bn.'],
+['gnd','Ground network','Ground',.14,2.5,'Improve the ground network and strengthen data reception and aggregation, for $2.5 bn.'],
+['sat','Satellite manufacturing','Satellites',.42,4.6,'Dominate small satellites by private companies, and large satellites in collaboration with the public sector, for $4.6 bn.'],
+['lau','Launch','Launch',.72,3.5,'Private manufacturing of small launch vehicles, a PPP model for large launch vehicles, and production for NGLV, for $3.5 bn.'],
+['ssa','Space situational awareness','SSA',.001,.3,'Build SSA solutions to support space traffic management and protection of space assets, for $0.3 bn.'],
+['orb','In-orbit economy and exploration','In-orbit',.13,1,'Space exploration efforts amounting to $1 bn. ISRO is expected to lead this area for the coming 10 years.']
+].map(([id,name,short,v22,v33,goal])=>({id,name,short,v33,goal,base:{2022:v22},src:'Goal from Fig. 3, page 11'}));
+// Demo only: parameter names come from the Decadal Vision, percentages are assumed.
+const DEMO={
+eo:[['EO satellites filling data gaps',35],['EO data platform built',50],['ISRO algorithms and APIs opened',60],['Private ground operations',25],['Centre of excellence for algorithms',40],['Use across the nine sectors',30]],
+nav:[['NavIC satellites with L1 band',45],['NavIC chipset adoption',30],['Use in transport',55],['Use in farming, forestry and marine',35],['Indian Ocean Region outreach',20],['Global coverage study',15]],
+com:[['SATCOM demand assessment',65],['High-throughput capacity',45],['Remote areas connected',40],['Satellite broadband adoption',20],['Broadcasting capacity maintained',75],['Policy support for satellite internet',50]],
+gnd:[['New ground stations',30],['Private stations set up',25],['Access to ISRO stations',55],['Data reception and aggregation',45],['NavIC ground network',40],['Managed services for operations',20]],
+sat:[['Small satellites by private firms',40],['Large satellites with public sector',35],['Range of payload types',50],['Space-grade parts made in India',25],['Manufacturing with states',30],['Antennae and user terminals',45]],
+lau:[['SSLV technology transfer',70],['Private small-vehicle production',40],['PPP for large vehicles',50],['NGLV production readiness',20],['Reusable vehicle development',30],['Sub-orbital flights',15]],
+ssa:[['Ground-based radars',30],['Debris tracking coverage',35],['Central data repository',20],['AI for collision avoidance',25],['Data shared with private operators',15],['Space traffic management',20]],
+orb:[['Research in low-Earth orbit',30],['In-orbit servicing',15],['Manufacturing in space',10],['ISRO and private joint work',40],['Space exploration missions',50],['Space mining research',5]]};
+const TOTAL={id:'total',name:'Whole space economy',v33:44,base:{2022:8.4,2026:9},goal:'Realise the $44 bn market potential in space for India, including $11 bn in exports, in an ecosystem where private, public and start-ups collaborate.',src:'Mission, page 10'};
+// links: area -> why the document ties the capability to it. Areas not listed are our reading (general:true) or not linked.
+const CAPS=[
+['3.2.1','Demand generation and awareness',true,{eo:'Named on pages 22 and 23',nav:'Named on pages 22 and 23',com:'Named on pages 22 and 23'},['Creation of Space Outreach Wing within IN-SPACe','Provision of global visibility of capabilities and offerings of Indian space sector','Creation of a global space marketplace, with support from the public and private sector']],
+['3.2.2','EO platform',false,{eo:'Its own platform, pages 24 to 26',gnd:'Initiative 3.2.2.3 covers ground operations',sat:'Initiative 3.2.2.1 adds EO satellites'},['Establishment of additional EO satellites to fill the data gaps, through public private partnership','Creation of EO data platform, led by the private sector','Managed services model for non-strategic ground segment operations','Accessibility of ISRO algorithms & APIs to NGEs','Establishment of CoE for algorithm development (including AI/ML)']],
+['3.2.3','Navigation platform',false,{nav:'Its own platform, page 27'},['Strengthen the current NavIC constellation with capability to operate in L1 band','Demand generation for use of NavIC basis its value proposition in the downstream segment','Promote NavIC for IOR: Market NavIC in the Indian Ocean Region','Feasibility assessment for expansion for global coverage']],
+['3.2.4','Satellite communication',false,{com:'Its own platform, pages 28 and 29'},['Mid- and long-term demand assessment for SATCOM capacity','Provide connectivity to remote areas through planned High-throughput Satellites (HTS) and enabling adoption of satellite broadband services through existing global LEO/MEO constellations']],
+['3.2.5','Research and development',true,{eo:'Downstream R&D, page 30',nav:'Downstream R&D, page 21',com:'Downstream R&D, page 21',gnd:'Ground stations, page 30',sat:'Small satellites and payloads, page 30',lau:'Small and medium lift vehicles, page 30',orb:'Exploration and in-orbit servicing, page 30'},['Create R&D roadmap with market-driven technologies','R&D funding to enable the private sector','Accelerating ToTs for matured and operational technologies to the private sector','Development of R&D platform for govt., academia, public and private sector with shared assets (incl. CoEs)']],
+['3.2.6','Industrial ecosystem',true,{eo:'Downstream capabilities, page 32',nav:'Downstream capabilities, page 32',com:'Downstream capabilities, page 32',gnd:'Named in initiative 3.2.6.3',sat:'Named in initiative 3.2.6.3',lau:'Named in initiative 3.2.6.3'},['Develop private sector capabilities with space agency acting as a mentor, enabler and customer','Ensure a level playing field to NGEs','Develop and augment private sector manufacturing capabilities for satellite manufacturing, LVs & ground segment in collaboration with States','Augment existing infrastructure, promoting use of shared platforms to aid private sector participation','Create space clusters to promote collaboration between ecosystem players & promote knowledge sharing, R&D','Build resiliency in value chain with focus on indigenization and reduced dependence on imports']],
+['3.2.7','Talent creation',true,{},['Establish Talent and Skill transfer programs, including leveraging expertise of ISRO retired scientists','Increase space academic courses, including undergraduate, postgraduate and short-term courses, along with AI/ML and GIS courses','Create a Space sector skill development council under NSDC','Access to space knowledge platforms & forums']],
+['3.2.8','Access to finance',true,{},['Encourage Private Equity / Venture capital / Angel investments to promote start-ups','Connect investors with space industry','Promote Debt Financing from Banks and NBFCs']],
+['3.2.9','International synergy and collaboration',true,{},['Establish an international collaboration cell within IN-SPACe','Undertake demand generation and access to global markets for ‘Made in India’ space products and services','Promote co-development & co-production to accelerate development of niche joint capabilities within the private sector','Undertake international partnership programs with space-aspiring nations to enable private sector access to emerging markets']],
+['3.2.10','Space culture and consciousness',true,{},['Educational activities to promote space in daily lives through space exhibitions, magazines and workshops for teachers','Promote reach to larger audience through use of merchandise','Utilise digital media through movies, documentaries, music, and space focused news','Link space centres to state and central tourism drives, and use space museums and student volunteers to explain space to the public','Promote programs focused on increasing girl child exposure to space']]
+].map(([n,name,general,links,items])=>({n,name,general,links,items:items.map((t,i)=>({n:n+'.'+(i+1),id:(n+'.'+(i+1)).replaceAll('.','-'),t}))}));
+const ST=['Not reviewed','Not started','Under way','Done'],ALL=CAPS.flatMap(c=>c.items);
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const find=id=>id==='total'?TOTAL:AREAS.find(a=>a.id===id);
+let sel='eo',db=null,figures={},status={},busy=false,openCaps=new Set();
+const money=v=>'$'+(v>=10?+v.toFixed(1):v>=.1?+v.toFixed(2):+v.toFixed(3))+' bn';
+const gap=v=>v>=1?'$'+v.toFixed(1)+' bn':money(v);
+const pct=x=>Math.round(x*100)+'%';
+function series(a){const m={};for(const y in a.base)m[y]={y:+y,v:a.base[y]};for(const f of Object.values(figures))if(f.area===a.id)m[f.year]={y:f.year,v:f.value,source:f.source,id:f.id};return Object.values(m).sort((p,q)=>p.y-q.y)}
+const latest=a=>series(a).at(-1);
+const plan=(a,y)=>a.base[2022]*(a.v33/a.base[2022])**((y-2022)/11);
+const need=(a,l)=>l.y>=2033||l.v<=0?null:(a.v33/l.v)**(1/(2033-l.y))-1;
+const pol=(r,d)=>[250+r*Math.sin(d*Math.PI/180),250-r*Math.cos(d*Math.PI/180)].map(n=>n.toFixed(1)).join(' ');
+const arc=(r,a,b)=>`M${pol(r,a)}A${r} ${r} 0 0 1 ${pol(r,b)}`;
+// static skeleton
+$('wheel').innerHTML=`<svg viewBox="0 0 500 500" role="group" aria-label="Eight growth areas">${Array.from({length:120},(_,i)=>`<path d="M${pol(240,i*3)}L${pol(i%5?244:249,i*3)}" stroke="#657082" stroke-width="1.500"/>`).join('')}${AREAS.map((a,i)=>{const s=i*45,m=s+22.5,[x,y]=pol(163,m).split(' ').map(Number);return `<g class="seg" data-a="${a.id}" role="button" tabindex="0" aria-label="${a.name}"><path class="face" d="${arc(214,s,s+45)}L${pol(112,s+45)}A112 112 0 0 0 ${pol(112,s)}Z"/><path class="track" d="${arc(227,s+2,s+43)}"/><path class="fill" id="arc-${a.id}"/><g class="ic" transform="translate(${x-15} ${y-27}) scale(1.250)"><path d="${I[a.id]}"/></g><text x="${x}" y="${y+23}">${a.short}</text></g>`}).join('')}</svg><button id="hub" type="button"></button>`;
+for(const e of document.querySelectorAll('[data-a]')){e.addEventListener('click',()=>choose(e.dataset.a));e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();choose(e.dataset.a)}})}
+$('hub').addEventListener('click',()=>choose('total'));
+function choose(id){if(id===sel)return;sel=id;closeForm();$('msg').textContent='';bars();paint();caps()}
+function bars(){
+  const avg=a=>Math.round(DEMO[a.id].reduce((t,x)=>t+x[1],0)/DEMO[a.id].length),one=([n,v])=>`<div class="prog"><p>${n}</p><div><strong>${v}%</strong><small>demo</small></div><div class="meter"><i style="width:${v}%"></i></div></div>`;
+  const all=sel==='total'?AREAS.map(a=>[a.name,avg(a)]):DEMO[sel],h=all.length/2;
+  const [L,R]=sel==='total'?[all.slice(4).reverse(),all.slice(0,4)]:[all.slice(0,h),all.slice(h)];
+  $('demo').firstChild.textContent=sel==='total'?'All eight areas, average progress':find(sel).name;
+  $('left').innerHTML=L.map(one).join('');$('right').innerHTML=R.map(one).join('');
+}
+function tiles(){
+  const l=latest(TOTAL),g=need(TOTAL,l),r=ALL.filter(i=>status[i.id]).length;
+  $('tiles').innerHTML=[[l.y+' total','about '+money(l.v)],['Still to add',money(Math.max(0,TOTAL.v33-l.v))],['Growth needed',g===null?'-':'about '+pct(g)+' a year'],['Initiatives reviewed',r+' of '+ALL.length]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+  $('hub').innerHTML=`<span>${l.y}, about</span><b>${money(l.v)}</b><span>of $44 bn by 2033</span>`;$('hub').setAttribute('aria-pressed',sel==='total');
+}
+function paint(){
+  tiles();
+  AREAS.forEach((a,i)=>{const l=latest(a),f=Math.min(1,l.v/a.v33),s=i*45+2,g=document.querySelector(`.seg[data-a=${a.id}]`);
+    $('arc-'+a.id).setAttribute('d',arc(227,s,s+Math.max(.6,41*f)));
+    g.classList.toggle('on',a.id===sel);g.setAttribute('aria-pressed',a.id===sel)});
+  const a=find(sel),all=series(a),l=all.at(-1),py=l.y>2022?l.y:2026,p=plan(a,py),g=need(a,l),w=v=>Math.min(100,100*v/a.v33);
+  $('name').textContent=a.name;$('goal').textContent=a.goal;$('gsrc').textContent=a.src;
+  $('bars').innerHTML=all.map(s=>`<div class="bar"><span>${s.y}</span><i style="width:${w(s.v)}%"></i><b>${money(s.v)}</b></div>${s.source?`<p class="src">${s.y} source: ${esc(s.source)}</p>`:''}`).join('')
+    +(l.y===2022?'<div class="bar"><span>2026</span><span class="none">No figure for this area yet</span><b></b></div>':'')
+    +(py<2033?`<div class="bar plan"><span>Plan line<small>for ${py}</small></span><i style="width:${w(p)}%"></i><b>${money(p)}</b></div>`:'')
+    +`<div class="bar target"><span>2033</span><i style="width:100%"></i><b>${money(a.v33)}</b></div>`;
+  const share=l.v/p;
+  $('verdict').innerHTML=l.y===2022?`Reaching the 2033 figure takes about <b>${pct(g)} growth a year</b> from 2022.`
+    :l.y>=2033?`The 2033 figure is ${l.v>=a.v33?'reached':'not reached'}.`
+    :`${share>=1?'On or above the plan line':`Behind the plan line by about ${gap(p-l.v)}`} in ${l.y}. ${g>0?`Reaching the 2033 figure now takes about <b>${pct(g)} growth a year</b>.`:'The 2033 figure is already reached.'}`;
+}
+function capHead(c){const n=c.items.filter(i=>status[i.id]).length;return `<span class="dots" aria-hidden="true">${c.items.map(i=>`<i class="s${status[i.id]||0}"></i>`).join('')}</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${n} of ${c.items.length} reviewed</span>`}
+function caps(){
+  const list=CAPS.filter(c=>sel==='total'||c.links[sel]||c.general);
+  $('capt').textContent=sel==='total'?'All ten capabilities':`${list.length} of the ten capabilities support this area`;
+  $('caps').innerHTML=list.map(c=>`<details data-c="${c.n}"${openCaps.has(c.n)?' open':''}><summary><span><b>${c.name}</b><small>${sel==='total'?'Section '+c.n:c.links[sel]?esc(c.links[sel]):'General support, our reading'}</small></span><span id="h${c.n}">${capHead(c)}</span></summary>${c.items.map(i=>`<div class="init"><span><em>${i.n}</em>${esc(i.t)}</span></div>`).join('')}</details>`).join('');
+  for(const d of $('caps').children)d.addEventListener('toggle',()=>openCaps[d.open?'add':'delete'](d.dataset.c));
+}
+$('caps').addEventListener('change',async e=>{
+  const id=e.target.dataset.i;if(!id||!db)return;const v=+e.target.value,old=status[id]||0;
+  status[id]=v;heads();$('msg2').textContent='';e.target.disabled=true;
+  try{await db.doc('initiatives/'+id).set({status:ST[v],savedAt:new Date().toISOString()})}
+  catch{status[id]=old;heads();$('msg2').textContent='Could not save that change. Please try again.'}
+  sync();
+});
+function heads(){for(const c of CAPS){const h=$('h'+c.n);if(h)h.innerHTML=capHead(c)}tiles()}
+function sync(){for(const s of $('caps').querySelectorAll('select')){s.disabled=!db;s.value=status[s.dataset.i]||0}heads()}
+const docId=()=>sel+'-'+(+$('fy').value);
+function existing(){$('del').hidden=!figures[docId()]}
+function closeForm(){$('form').hidden=true;$('form').reset();$('add').textContent='Add a figure';$('add').setAttribute('aria-expanded',false)}
+function openForm(d){$('form').hidden=false;$('add').textContent='Cancel';$('add').setAttribute('aria-expanded',true);$('fv').value=d?.v??'';$('fy').value=d?.y??2026;$('fs').value=d?.s??'';existing()}
+$('add').addEventListener('click',()=>{if($('form').hidden){openForm();$('fv').focus()}else closeForm()});
+$('fy').addEventListener('input',existing);
+async function run(job,fail){if(busy)return;if(!db){$('msg').textContent='Saving is not available on this copy.';return}
+  busy=true;$('save').disabled=$('del').disabled=true;$('msg').textContent='';
+  try{await job();closeForm()}catch{$('msg').textContent=fail}
+  busy=false;$('save').disabled=$('del').disabled=false;paint()}
+$('form').addEventListener('submit',e=>{e.preventDefault();const id=docId(),f={area:sel,year:+$('fy').value,value:+$('fv').value,source:$('fs').value.trim(),savedAt:new Date().toISOString()};
+  if(!(f.value>0)||!f.source){$('msg').textContent='Enter a value above zero and its source.';return}
+  run(async()=>{await db.doc('figures/'+id).set(f);figures[id]={...f,id}},'Could not save. Your entry is still here, please try again.')});
+$('del').addEventListener('click',()=>{const id=docId();run(async()=>{await db.doc('figures/'+id).delete();delete figures[id]},'Could not remove it. Please try again.')});
+async function start(hot){
+  if(hot?.sel&&find(hot.sel))sel=hot.sel;for(const c of hot?.open||[])openCaps.add(c);
+  bars();paint();caps();if(hot?.form)openForm(hot.form);
+}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({sel,open:[...openCaps],form:$('form').hidden?null:{v:$('fv').value,y:$('fy').value,s:$('fs').value}}));
+h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
